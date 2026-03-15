@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Zipho's Science and Technology Blog</title>
+    <style>
+        .article-card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .article-thumbnail {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        .article-meta {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .read-more {
+            display: inline-block;
+            margin-top: 10px;
+            color: #0066cc;
+        }
+        .create-btn {
+            background: #0066cc;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+.delete-form {
+    margin: 10px 0;
+}
+.delete-form input[type="password"] {
+    padding: 5px;
+    margin-right: 5px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    width: 140px;
+}
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.delete-btn:hover {
+    background-color: #c82333;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>EJS Zipho's Science and Technology Blog</h1>
+    </header>
+    
+    <main>
+        <h2>All Articles</h2>
+        
+        <a href="/posts/new" class="create-btn">+ Create New Article</a>
+
+        <% if (posts.length === 0) { %>
+            <p>No articles yet. Be the first to write one!</p>
+        <% } %>
+
+        <% posts.forEach(post => { %>
+    <article class="article-card">
+        <% if (post.thumbnailUrl) { %>
+            <img src="<%= post.thumbnailUrl %>" alt="<%= post.title %>" class="article-thumbnail">
+        <% } %>
+        
+        <h3><%= post.title %></h3>
+        
+        <div class="article-meta">
+            <span>By <%= post.author || 'Zipho Lunika' %></span> | 
+            <span><%= new Date(post.createdAt).toLocaleDateString() %></span>
+        </div>
+        
+        <p class="article-description">
+            <%= post.description || post.content.substring(0, 150) + '...' %>
+        </p>
+        
+        <!-- Delete form with password field -->
+        <form action="/posts/<%= post._id %>?_method=DELETE" method="POST" class="delete-form">
+            <input type="password" name="password" placeholder="Admin password" required>
+            <button type="submit" class="delete-btn" onclick="return confirm('Delete this article?')">Delete</button>
+        </form>
+        
+        <a href="/posts/<%= post._id %>" class="read-more">Read Full Article →</a>
+    </article>
+<% }) %>
+    </main>
+    
+    <footer>
+        <p>Zipho Innocent Lunika &copy; 2026</p>
+    </footer>
+</body>
+</html>

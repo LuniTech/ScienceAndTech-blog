@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= post.title %> - Zipho's Blog</title>
+    <style>
+        /* Dark theme - consistent with blog listing */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0c12;
+            color: #e0e0e9;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        header, main, footer {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #2a2e3f;
+            padding-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #c0a0ff, #7aa2f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        main article {
+            background: #161b28;
+            border: 1px solid #2d3348;
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            margin: 0 0 0.5rem;
+            color: #ffffff;
+            line-height: 1.2;
+            border-bottom: 5px solid #7b68ee;
+            padding-left: 1.2rem;
+        }
+
+        .post-meta {
+            color: #9aa1bb;
+            font-size: 0.95rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin: 1rem 0 1.5rem;
+            border-bottom: 1px dashed #2d3348;
+            padding-bottom: 1rem;
+        }
+
+        .post-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 16px;
+            margin: 1.5rem 0;
+            border: 1px solid #3a405b;
+            background: #0f1420;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .post-content {
+            line-height: 1.8;
+            font-size: 1.1em;
+            color: #d0d8f0;
+            margin: 1.5rem 0;
+        }
+
+        .post-content p {
+            margin: 1.2rem 0;
+        }
+
+        .post-content h1, .post-content h2, .post-content h3 {
+            color: #ffffff;
+            margin: 1.8rem 0 1rem;
+        }
+
+        .post-content a {
+            color: #bb9aff;
+            text-decoration: none;
+            border-bottom: 1px dotted #5f5f8a;
+        }
+
+        .post-content a:hover {
+            color: #ffffff;
+            border-bottom-color: #bb9aff;
+        }
+
+        .post-content code, .post-content pre {
+            background: #1e2436;
+            border: 1px solid #2f3650;
+            border-radius: 8px;
+            padding: 0.2rem 0.4rem;
+            font-family: 'Fira Code', monospace;
+            color: #cbd5f0;
+        }
+
+        .post-content pre {
+            padding: 1rem;
+            overflow-x: auto;
+        }
+
+        .post-content blockquote {
+            border: 4px solid #7b68ee;
+            background: #1b2232;
+            padding: 0.8rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            font-style: italic;
+            color: #b8c0dd;
+        }
+
+        .post-content ul, .post-content ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        .post-content li {
+            margin: 0.3rem 0;
+        }
+
+        /* back link styled as a button */
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: #ffffff;
+            background: #2b314a;
+            border: 1px solid #4d4f75;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.2s, border-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-link:hover {
+            background: #373e60;
+            border-color: #bb9aff;
+            transform: scale(1.02);
+        }
+
+        footer {
+            margin-top: 3rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid #2a2e3f;
+            text-align: center;
+            color: #7e85a1;
+            font-size: 0.9rem;
+        }
+
+        /* small description styling */
+        p strong {
+            color: #e6c9ff;
+            font-weight: 500;
+            background: #1f273c;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            border: 1px solid #4b3f70;
+        }
+
+        /* responsive */
+        @media (max-width: 600px) {
+            body { padding: 15px; }
+            main article { padding: 1.2rem; }
+            h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Zipho's Science and Technology Blog</h1>
+    </header>
+    
+    <main>
+        <article>
+            <h2><%= post.title %></h2>
+            
+            <div class="post-meta">
+                <span>Published: <%= new Date(post.createdAt).toLocaleDateString() %></span>
+            </div>
+            
+            <% if (post.thumbnailUrl) { %>
+                <img src="<%= post.thumbnailUrl %>" alt="<%= post.title %>" class="post-image">
+            <% } %>
+            
+            <% if (post.description) { %>
+                <p><strong><%= post.description %></strong></p>
+            <% } %>
+            
+            <div class="post-content">
+                <%- post.content %>
+            </div>
+            
+            <a href="/" class="back-link">← Back to All Articles</a>
+        </article>
+    </main>
+    
+    <footer>
+        <p>Zipho Innocent Lunika &copy; 2026</p>
+    </footer>
+</body>
+</html>

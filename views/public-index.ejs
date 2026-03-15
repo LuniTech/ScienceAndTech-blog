@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Zipho's Science and Technology Blog</title>
+    <style>
+        /* Dark theme - protecting your eyes */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0c12;
+            color: #e0e0e9;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        header, main, footer {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #2a2e3f;
+            padding-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #c0a0ff, #7aa2f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        main > div {
+            background: #1e2230;
+            padding: 1.2rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            /*border-left: 5px solid #7b68ee;*/
+            color: #b0b8d0;
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin: 1.5rem 0 1rem;
+            color: #c8d0f0;
+            border-bottom: 4px solid #7b68ee;
+/*border-right: 4px solid #7b68ee;*/
+            padding-left: 1rem;
+        }
+
+        /* article cards */
+        .article-card {
+            background: #161b28;
+            border: 1px solid #2d3348;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease, border-color 0.2s;
+        }
+
+        .article-card:hover {
+            border-color: #7b68ee;
+            transform: translateY(-4px);
+        }
+
+        .article-thumbnail {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid #2d3348;
+            background: #0f1420;
+        }
+
+        .article-card h3 {
+            font-size: 1.7rem;
+            font-weight: 500;
+            margin: 0.5rem 0 0.5rem;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        .article-meta {
+            color: #9aa1bb;
+            font-size: 0.9rem;
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed #2d3348;
+            padding-bottom: 0.75rem;
+        }
+
+        .article-description {
+            color: #c2c9e2;
+            margin: 1rem 0 1.2rem;
+            font-size: 1rem;
+        }
+
+        .read-more {
+            display: inline-block;
+            margin-top: 0.5rem;
+            color: #bb9aff;
+            font-weight: 500;
+            text-decoration: none;
+            border: 1px solid #3f3f60;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            transition: background 0.2s, border-color 0.2s;
+            background: #1f2538;
+        }
+
+        .read-more:hover {
+            background: #2b314a;
+            border-color: #bb9aff;
+            color: #ffffff;
+        }
+
+        /* create button */
+        .create-btn {
+            background: #7b68ee;
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 0.5rem 0 1.5rem;
+            font-weight: 500;
+            border: none;
+            box-shadow: 0 6px 14px rgba(123, 104, 238, 0.25);
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .create-btn:hover {
+            background: #6a55e0;
+            transform: scale(1.02);
+        }
+
+        /* delete form */
+        .delete-form {
+            margin: 1.2rem 0 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .delete-form input[type="password"] {
+            padding: 10px 14px;
+            background: #0f1420;
+            border: 1px solid #373e5a;
+            border-radius: 30px;
+            color: #f0f0f0;
+            width: 160px;
+            font-size: 0.9rem;
+            transition: border 0.2s;
+        }
+
+        .delete-form input[type="password"]:focus {
+            border-color: #bb9aff;
+            outline: none;
+        }
+
+        .delete-btn {
+            background-color: #b82f4b;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 10px rgba(184, 47, 75, 0.3);
+        }
+
+        .delete-btn:hover {
+            background-color: #a1273f;
+            box-shadow: 0 6px 14px rgba(184, 47, 75, 0.5);
+        }
+
+        footer {
+            margin-top: 3rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid #2a2e3f;
+            text-align: center;
+            color: #7e85a1;
+            font-size: 0.9rem;
+        }
+
+        /* empty state */
+        p {
+            color: #b0b8d0;
+        }
+
+        /* small polish */
+        a {
+            color: inherit;
+        }
+
+        /* responsive */
+        @media (max-width: 600px) {
+            body { padding: 15px; }
+            .article-card { padding: 1.2rem; }
+            .delete-form { flex-direction: column; align-items: flex-start; }
+            .delete-form input[type="password"] { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Zipho's Science and Technology Blog</h1>
+    </header>
+    
+    <main>
+
+<div>This project uses Mongoose, Express, EJS view engine. This demonstrates basic CRUD operations using a noSQL database. Due to time constraints, this blog may not be attended to consistently. I may add an article or two once in a while.</div>
+        <h2>All Articles</h2>
+        
+
+        <% if (posts.length === 0) { %>
+            <p>No articles yet. Be the first to write one!</p>
+        <% } %>
+
+        <% posts.forEach(post => { %>
+    <article class="article-card">
+        <% if (post.thumbnailUrl) { %>
+            <img src="<%= post.thumbnailUrl %>" alt="<%= post.title %>" class="article-thumbnail">
+        <% } %>
+        
+        <h3><%= post.title %></h3>
+        
+        <div class="article-meta">
+            <span>By <%= post.author || 'Zipho Lunika' %></span> | 
+            <span><%= new Date(post.createdAt).toLocaleDateString() %></span>
+        </div>
+        
+        <p class="article-description">
+            <%= post.description || post.content.substring(0, 150) + '...' %>
+        </p>
+        
+        
+        
+        <a href="/posts/<%= post._id %>" class="read-more">Read Full Article →</a>
+    </article>
+<% }) %>
+    </main>
+    
+    <footer>
+        <p>Zipho Innocent Lunika &copy; 2026</p>
+    </footer>
+</body>
+</html>

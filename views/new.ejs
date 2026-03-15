@@ -1,0 +1,25 @@
+<form action="/posts" method="POST">
+    <div>
+        <label>Title:</label><br>
+        <input type="text" name="title" required>
+    </div>
+       
+    <div>
+        <label>Thumbnail URL (image link):</label><br>
+        <input type="url" name="thumbnailUrl" placeholder="https://example.com/image.jpg">
+    </div>
+    <div>
+        <label>Short Description:</label><br>
+        <textarea name="description" rows="3" placeholder="Brief summary of your article..."></textarea>
+    </div>
+    <div>
+        <label>Full Content:</label><br>
+        <textarea name="content" rows="10" required></textarea>
+    </div>
+<div>
+        <label>Password:</label><br>
+        <input type="password" name="password" required>
+    </div>
+
+    <button type="submit">Publish Article</button>
+</form>

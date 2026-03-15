@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>New Article - Zipho's Blog</title>
+</head>
+<body>
+    <header>
+        <h1>Create a New Article</h1>
+        <a href="/">← Back to Home</a>
+    </header>
+
+    <main>
+        <form action="/posts" method="POST">
+            <div>
+                <label for="title">Title:</label><br>
+                <input type="text" id="title" name="title" required>
+            </div>
+            <div>
+                <label for="author">Author:</label><br>
+                <input type="text" id="author" name="author">
+            </div>
+            <div>
+                <label for="category">Category:</label><br>
+                <input type="text" id="category" name="category">
+            </div>
+            <div>
+                <label for="content">Content:</label><br>
+                <textarea id="content" name="content" rows="10" cols="50" required></textarea>
+            </div>
+            <button type="submit">Publish Article</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>Zipho Innocent Lunika &copy; 2026</p>
+    </footer>
+</body>
+</html>
